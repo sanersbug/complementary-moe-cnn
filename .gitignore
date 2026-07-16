@@ -9,6 +9,9 @@ swanlog/
 *.pth
 *.ckpt
 
+# Metric dumps / local run outputs (not shipped in public code release)
+results/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -22,7 +25,3 @@ __pycache__/
 .cursor/
 .DS_Store
 Thumbs.db
-
-# Local experiment outputs beyond shipped summaries
-results/**/wandb*/
-results/**/raw*/

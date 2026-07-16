@@ -11,10 +11,10 @@ Code release for **complementary Main+Δ block-level MoE** in lightweight ConvNe
 | Scripts | 12 reproduction scripts (eval, latency, IN-1K/IN-100 multiseed, WDS prep, routing/α figures, FLOPs/params) |
 | Experiments | `experiments/complementarity_alpha_sweep/` |
 | Docs | `docs/in1k_eval.md`, `docs/imagenet1k_webdataset.md`, `docs/REPRODUCTION.md` |
-| Results | Curated `results/classify/**/*.json` + `*_multiseed_*_eval.md` + `latency/` (metrics only) |
 
 ## Explicitly excluded
 
+- `results/` — metric JSON / latency dumps not redistributed in this public tree (paper tables remain the reference; local runs may recreate `results/`)
 - `paper/` — manuscript not submitted; kept private
 - `checkpoints/`, `data/`, `swanlog/` — size / license
 - Detection configs (`configs/detect/`)
@@ -27,4 +27,4 @@ Regenerate this tree from the private monorepo:
 powershell -File scripts/publish_complementary_moe_cnn.ps1
 ```
 
-( script lives in the private development repository )
+(script lives in the private development repository)

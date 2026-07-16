@@ -30,10 +30,9 @@ data/
 | Full command map | [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md) |
 | IN-1K eval protocol | [`docs/in1k_eval.md`](docs/in1k_eval.md) |
 | IN-1K WebDataset | [`docs/imagenet1k_webdataset.md`](docs/imagenet1k_webdataset.md) |
-| Shipped metric JSON | [`results/classify/`](results/classify/) |
 | What is / isn't published | [`MANIFEST.md`](MANIFEST.md) |
 
-**Checkpoints** are not included (size). Validation Top-1, FLOPs, routing, and latency **summaries** are provided as JSON under `results/classify/`.
+**Checkpoints** and **metric JSON dumps** are not included. Reported Top-1 / FLOPs / latency numbers appear in the paper tables; retrain or re-evaluate locally with the configs and scripts above (outputs typically land under a local `results/` directory, which is gitignored).
 
 ## Repository layout
 

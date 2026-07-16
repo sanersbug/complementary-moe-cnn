@@ -15,7 +15,7 @@ python scripts/eval_classify_checkpoint.py \
 ```
 
 Shared-base ablation configs: `configs/classify/ablations/cifar100/`.  
-Shipped metrics: `results/classify/cifar100/ablation_*_s42.json`, roadmap `p0_*.json`, `p5_*.json`.
+Reference numbers are those reported in the paper tables (metric JSON dumps are not shipped).
 
 ## ImageNet-100 (4-seed multiseed)
 
@@ -23,8 +23,7 @@ Shipped metrics: `results/classify/cifar100/ablation_*_s42.json`, roadmap `p0_*.
 powershell -File scripts/run_in100_multiseed_eval.ps1
 ```
 
-Configs: `configs/classify/roadmap/imagenet100/`, list `experiments_multiseed_imagenet100.txt`.  
-Summary: `results/classify/imagenet100_multiseed_v9_eval.md`.
+Configs: `configs/classify/roadmap/imagenet100/`, list `experiments_multiseed_imagenet100.txt`.
 
 ## ImageNet-1K (4-GPU matched protocol)
 
@@ -37,7 +36,7 @@ powershell -File scripts/run_in1k_eval.ps1 -Target core      # seed-42 core five
 powershell -File scripts/run_in1k_eval.ps1 -Target multiseed # V9a+P1 s43/s44
 ```
 
-Details: [`in1k_eval.md`](in1k_eval.md). Summary: `results/classify/imagenet1k_multiseed_v9_eval.md`.
+Details: [`in1k_eval.md`](in1k_eval.md).
 
 ## Latency appendix
 
@@ -50,7 +49,7 @@ python scripts/benchmark_classify_latency.py \
 python scripts/summarize_latency_benchmarks.py --latency-dir results/classify/latency --out results/classify/latency/latency_summary.md
 ```
 
-Reference numbers: `results/classify/latency/*.json`.
+Outputs are written locally under `results/` (gitignored). Reference latency numbers are those in the paper appendix.
 
 ## α-sweep figure
 
@@ -70,4 +69,4 @@ python scripts/plot_routing_specialization_figure.py
 
 Config: `configs/classify/reviewer/imagenet100/dense_condconv_pw.yaml` (and CIFAR counterpart).
 
-Checkpoints are **not** bundled; train locally or compare against shipped JSON summaries under `results/classify/`.
+Checkpoints and precomputed metric dumps are **not** bundled; train and evaluate locally, using the paper tables as the numerical reference.
