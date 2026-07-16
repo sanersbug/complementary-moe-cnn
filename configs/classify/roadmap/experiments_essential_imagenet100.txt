@@ -1,0 +1,26 @@
+# ImageNet-100 必要实验清单（9 条，优先跑此文件）
+# 标准协议（与服务器 `_new.log` 一致）：300 ep · batch 384 · lr 0.001 · warmup 20 · wd 0.05
+# 训练：.\scripts\run_roadmap_essential.ps1 -Dataset imagenet100 -Phase train
+# 评测：.\scripts\run_roadmap_essential.ps1 -Dataset imagenet100 -Phase eval
+#
+# P0 对照（3）
+p0_dense_convnext.yaml
+p0_v2_full_shared.yaml
+p0_v3_full_moe.yaml
+#
+# 结构基线（1）
+p1_shallow_dense_v2.yaml
+#
+# V9 创新线（6）：全 stage + 浅密深稀 × V9a/b/c
+p5_v9a_main_delta_spatial.yaml
+p5_v9b_main_delta_narrow.yaml
+p5_v9c_main_delta_ctx.yaml
+p5_v9a_shallow_dense.yaml
+p5_v9b_shallow_dense.yaml
+p5_v9c_shallow_dense.yaml
+#
+# 可选（CIFAR 已否定，IN 仅在有额外算力时）
+# p2_v5_collab.yaml
+# p2_v5_collab_shallow_dense.yaml
+# p3_v6_collab_ctx.yaml
+# p4_v8_collab_eff.yaml

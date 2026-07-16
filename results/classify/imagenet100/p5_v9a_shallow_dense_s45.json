@@ -1,0 +1,18 @@
+{
+  "experiment_id": "p5_v9a_shallow_dense_s45",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/roadmap/imagenet100/p5_v9a_shallow_dense_s45.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p5_v9a_shallow_dense_s45.pt",
+  "dataset": "imagenet100",
+  "seed": 45,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_spatial",
+  "input_size": 224,
+  "params": 1726376,
+  "params_m": 1.7264,
+  "flops_m": 710.97,
+  "flops_note": null,
+  "stem_mode": "convnext",
+  "top1_acc_val": 88.085,
+  "saved_at": "2026-06-22T00:27:26.326676+00:00"
+}

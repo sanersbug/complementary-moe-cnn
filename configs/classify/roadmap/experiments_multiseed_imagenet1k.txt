@@ -1,0 +1,13 @@
+# IN-1K multi-seed（P1-2；在 s42 核心条完成后）
+# 训练：4 卡 DDP，B/gpu=432，200 epoch，warmup=20（与 s42 yaml 一致）
+# 正式 eval: powershell -File scripts/run_in1k_multiseed_eval.ps1
+#
+# V9a full（主方法）
+# s42：p5_v9a_main_delta_spatial.yaml（核心五条）
+p5_v9a_main_delta_spatial_s43.yaml
+p5_v9a_main_delta_spatial_s44.yaml
+#
+# V9a+P1（效率线）
+# s42：p5_v9a_shallow_dense.yaml（核心五条）
+p5_v9a_shallow_dense_s43.yaml
+p5_v9a_shallow_dense_s44.yaml

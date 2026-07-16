@@ -1,0 +1,42 @@
+# CIFAR-100 · Hetero-MoE V4（Hard Routing / Gumbel-Softmax）
+# 与 convnext_moe.yaml 同协议，仅 block 改为 full_v4；用于与 V3 快速 A/B。
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.1
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/cifar100/convnext_moe_v4.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_moe_v4
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: full_v4
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: convnext-moe-v4-cifar100
+  group: classify-baselines-cifar100
+  tags: [classify, baseline, convnext_moe_v4, cifar100, hard_routing]
+  log_expert_metrics: true
+  log_moe_gate_metrics: true
+  log_eval_per_step: false

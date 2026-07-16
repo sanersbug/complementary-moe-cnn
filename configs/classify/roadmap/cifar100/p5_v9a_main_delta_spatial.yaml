@@ -1,0 +1,44 @@
+# P5 V9a：Dense 等价 FFN 主路 + 空间增量（DW+PW delta），全 stage MoE
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.1
+sparsity_target: 0.3
+moe_balance_mode: target_ratio
+moe_heavy_target_ratio: 0.3
+moe_soft_epochs: 20
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/roadmap/cifar100/p5_v9a_main_delta_spatial.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: hetero_main_delta_spatial
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: roadmap-p5-v9a-spatial-cifar100
+  group: classify-roadmap-cifar100
+  tags: [classify, roadmap, p5, v9a, cifar100]
+  log_expert_metrics: true
+  log_moe_gate_metrics: true

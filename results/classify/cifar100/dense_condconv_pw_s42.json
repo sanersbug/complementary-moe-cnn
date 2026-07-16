@@ -1,0 +1,31 @@
+{
+  "experiment_id": "dense_condconv_pw_s42",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/reviewer/cifar100/dense_condconv_pw.yaml",
+  "checkpoint": "checkpoints/classify/reviewer/cifar100/dense_condconv_pw.pt",
+  "dataset": "cifar100",
+  "seed": 42,
+  "model_type": "convnext_moe",
+  "moe_block_version": "dense_condconv",
+  "input_size": 32,
+  "params": 2272368,
+  "params_m": 2.2724,
+  "flops_m": 121.55,
+  "flops_note": null,
+  "stem_mode": "cifar",
+  "active_params_m": null,
+  "top1_acc_train": 96.586,
+  "top1_acc_val": 78.24,
+  "has_moe_routing": false,
+  "has_channel_sparsity": false,
+  "channel_sparsity_mean": null,
+  "expert_utilization": {
+    "train": {},
+    "val": {}
+  },
+  "gate_soft_stats": {
+    "train": {},
+    "val": {}
+  },
+  "saved_at": "2026-06-21T15:35:47.740019+00:00"
+}

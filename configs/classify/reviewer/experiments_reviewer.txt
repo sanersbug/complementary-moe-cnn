@@ -1,0 +1,16 @@
+# 审稿回复实验清单（review-stage/审稿意见.txt — CondConv / 动态 CNN 对照）
+# 策略见 docs/reviewer_baselines.md
+# 训练：python train.py --config <yaml>
+# 评测：python -m moe_proj.experiments.classify_eval --config <yaml>
+#
+# 不列入本清单（默认不跑）：
+#   - timm efficientnet_cc_b0_* 整网 CondConv（12–24M，仅文献/timm 预训练引用）
+#   - Dynamic Conv / SkipNet 等
+
+# P0 — CondConv-PW 同尺度 (~2.27M) 动态卷积 baseline → Table 1b
+configs/classify/reviewer/cifar100/dense_condconv_pw.yaml
+configs/classify/reviewer/imagenet100/dense_condconv_pw.yaml
+
+# P1 — EfficientNet-B0 同协议从头训（~4.1M）→ Table 1a
+configs/classify/baselines/cifar100/efficientnet_b0.yaml
+configs/classify/baselines/imagenet100/efficientnet_b0_scratch.yaml

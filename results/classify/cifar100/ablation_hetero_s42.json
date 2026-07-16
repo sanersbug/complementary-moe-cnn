@@ -1,0 +1,119 @@
+{
+  "experiment_id": "ablation_hetero_s42",
+  "table_group": "table2_ablation",
+  "config": "configs/classify/ablations/cifar100/ablation_hetero_s42.yaml",
+  "checkpoint": "D:/Project/02-own/MoeProj_v2/checkpoints/classify/ablations/cifar100/ablation_hetero_s42.pt",
+  "dataset": "cifar100",
+  "seed": 42,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero",
+  "input_size": 32,
+  "params": 1751792,
+  "params_m": 1.7518,
+  "flops_m": 924.79,
+  "flops_note": null,
+  "stem_mode": "cifar",
+  "active_params_m": null,
+  "top1_acc_train": 84.625,
+  "top1_acc_val": 69.61,
+  "has_moe_routing": true,
+  "has_channel_sparsity": false,
+  "channel_sparsity_mean": null,
+  "expert_utilization": {
+    "train": {
+      "stage_0": {
+        "light_pct": 37.7265625,
+        "heavy_pct": 62.2734375
+      },
+      "stage_1": {
+        "light_pct": 27.4765625,
+        "heavy_pct": 72.5234375
+      },
+      "stage_2": {
+        "light_pct": 30.3984375,
+        "heavy_pct": 69.6015625
+      }
+    },
+    "val": {
+      "stage_0": {
+        "light_pct": 38.195,
+        "heavy_pct": 61.805
+      },
+      "stage_1": {
+        "light_pct": 14.095,
+        "heavy_pct": 85.905
+      },
+      "stage_2": {
+        "light_pct": 29.635,
+        "heavy_pct": 70.36500000000001
+      }
+    }
+  },
+  "gate_soft_stats": {
+    "train": {
+      "moe_gate/lb_aux_batch_mean": 0.04822202004492283,
+      "moe_gate/block_0_mean_p_light": 0.4783324259519577,
+      "moe_gate/block_0_mean_p_heavy": 0.5216675740480423,
+      "moe_gate/block_0_mean_gate_entropy": 0.6785212278366088,
+      "moe_gate/block_0_lb_term_batch_mean": 0.0005356145484984154,
+      "moe_gate/block_1_mean_p_light": 0.45508889853954315,
+      "moe_gate/block_1_mean_p_heavy": 0.5449111014604568,
+      "moe_gate/block_1_mean_gate_entropy": 0.6560146474838257,
+      "moe_gate/block_1_lb_term_batch_mean": 0.0021289948688354345,
+      "moe_gate/block_2_mean_p_light": 0.4312103074789047,
+      "moe_gate/block_2_mean_p_heavy": 0.5687896925210953,
+      "moe_gate/block_2_mean_gate_entropy": 0.6639283776283265,
+      "moe_gate/block_2_lb_term_batch_mean": 0.0048231687210500244,
+      "moe_gate/block_3_mean_p_light": 0.44315037071704866,
+      "moe_gate/block_3_mean_p_heavy": 0.5568496292829513,
+      "moe_gate/block_3_mean_gate_entropy": 0.6624844670295715,
+      "moe_gate/block_3_lb_term_batch_mean": 0.0033105244766920804,
+      "moe_gate/block_4_mean_p_light": 0.36505126297473905,
+      "moe_gate/block_4_mean_p_heavy": 0.6349487370252609,
+      "moe_gate/block_4_mean_gate_entropy": 0.5222879326343537,
+      "moe_gate/block_4_lb_term_batch_mean": 0.0186667004507035,
+      "moe_gate/block_5_mean_p_light": 0.36635555028915406,
+      "moe_gate/block_5_mean_p_heavy": 0.633644449710846,
+      "moe_gate/block_5_mean_gate_entropy": 0.43363109648227693,
+      "moe_gate/block_5_lb_term_batch_mean": 0.01875701713375747,
+      "moe_gate/pooled_mean_p_light": 0.42319813599189127,
+      "moe_gate/pooled_mean_p_heavy": 0.5768018640081087,
+      "moe_gate/pooled_mean_gate_entropy": 0.6028112915158271,
+      "moe_gate/pooled_lb_term_batch_mean": 0.008037003366589487,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 15.360372801621747
+    },
+    "val": {
+      "moe_gate/lb_aux_batch_mean": 0.0855868062376976,
+      "moe_gate/block_0_mean_p_light": 0.45396234542131425,
+      "moe_gate/block_0_mean_p_heavy": 0.5460376545786858,
+      "moe_gate/block_0_mean_gate_entropy": 0.6775276249647141,
+      "moe_gate/block_0_lb_term_batch_mean": 0.00217227166518569,
+      "moe_gate/block_1_mean_p_light": 0.48163964331150055,
+      "moe_gate/block_1_mean_p_heavy": 0.5183603566884994,
+      "moe_gate/block_1_mean_gate_entropy": 0.6446625804901123,
+      "moe_gate/block_1_lb_term_batch_mean": 0.0005043367244329611,
+      "moe_gate/block_2_mean_p_light": 0.3637827295064926,
+      "moe_gate/block_2_mean_p_heavy": 0.6362172704935074,
+      "moe_gate/block_2_mean_gate_entropy": 0.6356942886114121,
+      "moe_gate/block_2_lb_term_batch_mean": 0.018633127892389894,
+      "moe_gate/block_3_mean_p_light": 0.39218448430299757,
+      "moe_gate/block_3_mean_p_heavy": 0.6078155156970024,
+      "moe_gate/block_3_mean_gate_entropy": 0.6376246923208236,
+      "moe_gate/block_3_lb_term_batch_mean": 0.011768425218760967,
+      "moe_gate/block_4_mean_p_light": 0.3413634258508682,
+      "moe_gate/block_4_mean_p_heavy": 0.6586365741491318,
+      "moe_gate/block_4_mean_gate_entropy": 0.46679222673177717,
+      "moe_gate/block_4_lb_term_batch_mean": 0.025803602878004313,
+      "moe_gate/block_5_mean_p_light": 0.3398228570818901,
+      "moe_gate/block_5_mean_p_heavy": 0.6601771429181099,
+      "moe_gate/block_5_mean_gate_entropy": 0.3496350499987602,
+      "moe_gate/block_5_lb_term_batch_mean": 0.02670504161622375,
+      "moe_gate/pooled_mean_p_light": 0.3954592475791772,
+      "moe_gate/pooled_mean_p_heavy": 0.6045407524208228,
+      "moe_gate/pooled_mean_gate_entropy": 0.5686560771862667,
+      "moe_gate/pooled_lb_term_batch_mean": 0.014264467665832928,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 20.908150484164555
+    }
+  },
+  "saved_at": "2026-05-30T01:01:05.275316+00:00"
+}

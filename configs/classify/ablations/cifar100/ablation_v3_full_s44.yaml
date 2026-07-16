@@ -1,0 +1,42 @@
+# 表2 +Sparsity (V3)：完整 Hetero-MoE | seed=44
+task: classify
+seed: 44
+epochs: 300
+aux_weight: 0.1
+sparsity_target: 0.3
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/ablations/cifar100/ablation_v3_full_s44.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: full
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: ablation-v3-full-cifar100-s44
+  group: classify-ablations-cifar100
+  tags: [classify, ablation, cifar100, ablation_v3]
+  log_expert_metrics: true
+  log_moe_gate_metrics: true
+  log_eval_per_step: false

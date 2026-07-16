@@ -1,0 +1,13 @@
+{
+  "experiment_id": "p5_v9a_shallow_dense_s44",
+  "status": "trained",
+  "config": "configs/classify/roadmap/imagenet100/p5_v9a_shallow_dense_s44.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p5_v9a_shallow_dense_s44.pt",
+  "best_top1_acc_val": 88.13,
+  "params_m": 1.7264,
+  "seed": 44,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_spatial",
+  "dataset": "imagenet100",
+  "saved_at": "2026-06-17T20:34:02.800236+00:00"
+}

@@ -1,0 +1,12 @@
+# CIFAR-100 必要补跑清单（V9 + roadmap 路径 P0）
+# 已有 P1–P4 可跳过；本清单补 V9 与统一 checkpoint 路径的 P0
+#
+p0_dense_convnext.yaml
+p0_v2_full_shared.yaml
+p0_v3_full_moe.yaml
+p5_v9a_main_delta_spatial.yaml
+p5_v9b_main_delta_narrow.yaml
+p5_v9c_main_delta_ctx.yaml
+p5_v9a_shallow_dense.yaml
+p5_v9b_shallow_dense.yaml
+p5_v9c_shallow_dense.yaml

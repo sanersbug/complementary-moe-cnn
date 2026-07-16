@@ -1,0 +1,42 @@
+# 审稿对照：IN-100 同尺度 CondConv-PW（与 p0_dense_convnext 协议一致）
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.0
+sparsity_target: 0.3
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/reviewer/imagenet100/dense_condconv_pw.pt
+
+data:
+  name: imagenet100
+  root: ./data
+  imagenet100_root: null
+  train_batch_size: 384
+  eval_batch_size: 384
+  num_workers: 2
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: dense_condconv
+  condconv_num_experts: 2
+  condconv_both_pw: false
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: reviewer-dense-condconv-pw-imagenet100
+  group: classify-reviewer-imagenet100
+  tags: [classify, reviewer, condconv_pw, imagenet100]

@@ -1,0 +1,41 @@
+# 224×224；torchvision 基线用 ImageNet 预训练微调
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.1
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/imagenet100/convnext_moe.pt
+
+data:
+  name: imagenet100
+  root: ./data
+  imagenet100_root: null     # 默认 <data.root>/imagenet100/train|val
+  train_batch_size: 384
+  eval_batch_size: 384
+  num_workers: 2
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto   # IN-100 自动 convnext stem，Stage2≈14×14
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: convnext-moe-v3-imagenet100
+  group: classify-baselines-imagenet100
+  tags: [classify, baseline, convnext_moe, imagenet100]
+  log_expert_metrics: true
+  log_moe_gate_metrics: true
+  log_eval_per_step: false

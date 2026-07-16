@@ -1,0 +1,39 @@
+# 64×64；与 CIFAR 相同从头训 (tv_weights: null)
+task: classify
+seed: 42
+epochs: 200
+aux_weight: 0.0
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/tiny_imagenet/mobilenet_v3_small.pt
+
+data:
+  name: tiny_imagenet
+  root: ./data
+  tiny_imagenet_root: null   # 默认 <data.root>/tiny-imagenet-200
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 4
+  pin_memory: true
+
+model:
+  type: mobilenet_v3_tv
+  tv_variant: small
+  tv_weights: null
+  drop_path_rate: 0.0
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: mobilenet-v3-small-tiny-imagenet
+  group: classify-baselines-tiny_imagenet
+  tags: [classify, baseline, mobilenet_v3, tiny_imagenet]
+  log_expert_metrics: false
+  log_moe_gate_metrics: false
+  log_eval_per_step: false

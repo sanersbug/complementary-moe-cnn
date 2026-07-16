@@ -1,0 +1,25 @@
+{
+  "config": "configs/classify/roadmap/imagenet100/p0_v2_full_shared.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p0_v2_full_shared_new.pt",
+  "dataset": "imagenet100",
+  "input_size": 224,
+  "device": "cuda",
+  "benchmarks": [
+    {
+      "batch_size": 1,
+      "warmup": 30,
+      "iters": 100,
+      "latency_ms_per_batch": 5.884,
+      "latency_ms_per_image": 5.884,
+      "throughput_img_per_s": 170.0
+    },
+    {
+      "batch_size": 32,
+      "warmup": 30,
+      "iters": 100,
+      "latency_ms_per_batch": 15.758,
+      "latency_ms_per_image": 0.492,
+      "throughput_img_per_s": 2030.7
+    }
+  ]
+}

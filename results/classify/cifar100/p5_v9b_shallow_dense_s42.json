@@ -1,0 +1,71 @@
+{
+  "experiment_id": "p5_v9b_shallow_dense_s42",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/roadmap/cifar100/p5_v9b_shallow_dense.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/cifar100/p5_v9b_shallow_dense.pt",
+  "dataset": "cifar100",
+  "seed": 42,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_narrow",
+  "input_size": 32,
+  "params": 2113896,
+  "params_m": 2.1139,
+  "flops_m": 255.67,
+  "flops_note": null,
+  "stem_mode": "cifar",
+  "active_params_m": null,
+  "top1_acc_train": 96.246,
+  "top1_acc_val": 78.86,
+  "has_moe_routing": true,
+  "has_channel_sparsity": false,
+  "channel_sparsity_mean": null,
+  "expert_utilization": {
+    "train": {
+      "stage_2": {
+        "light_pct": 64.309,
+        "heavy_pct": 35.691
+      }
+    },
+    "val": {
+      "stage_2": {
+        "light_pct": 67.155,
+        "heavy_pct": 32.845
+      }
+    }
+  },
+  "gate_soft_stats": {
+    "train": {
+      "moe_gate/lb_aux_batch_mean": 0.04483467121334637,
+      "moe_gate/block_0_mean_p_light": 0.6272178708439897,
+      "moe_gate/block_0_mean_p_heavy": 0.3727821291560103,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.017948238441096546,
+      "moe_gate/block_1_mean_p_light": 0.6589154412069589,
+      "moe_gate/block_1_mean_p_heavy": 0.3410845587930411,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.02688643277224982,
+      "moe_gate/pooled_mean_p_light": 0.6430666560254743,
+      "moe_gate/pooled_mean_p_heavy": 0.3569333439745257,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.022417335606673184,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 28.61333120509486
+    },
+    "val": {
+      "moe_gate/lb_aux_batch_mean": 0.06523299600929022,
+      "moe_gate/block_0_mean_p_light": 0.6399999874830246,
+      "moe_gate/block_0_mean_p_heavy": 0.36000001251697544,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.021873998956289144,
+      "moe_gate/block_1_mean_p_light": 0.7030999827384948,
+      "moe_gate/block_1_mean_p_heavy": 0.29690001726150517,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.043358997646719216,
+      "moe_gate/pooled_mean_p_light": 0.6715499851107597,
+      "moe_gate/pooled_mean_p_heavy": 0.3284500148892403,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.032616498301504177,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 34.30999702215194
+    }
+  },
+  "saved_at": "2026-06-08T18:00:46.598890+00:00"
+}

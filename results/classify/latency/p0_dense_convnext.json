@@ -1,0 +1,25 @@
+{
+  "config": "configs/classify/roadmap/imagenet100/p0_dense_convnext.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p0_dense_convnext_new.pt",
+  "dataset": "imagenet100",
+  "input_size": 224,
+  "device": "cuda",
+  "benchmarks": [
+    {
+      "batch_size": 1,
+      "warmup": 30,
+      "iters": 100,
+      "latency_ms_per_batch": 1.805,
+      "latency_ms_per_image": 1.805,
+      "throughput_img_per_s": 554.0
+    },
+    {
+      "batch_size": 32,
+      "warmup": 30,
+      "iters": 100,
+      "latency_ms_per_batch": 10.869,
+      "latency_ms_per_image": 0.34,
+      "throughput_img_per_s": 2944.1
+    }
+  ]
+}

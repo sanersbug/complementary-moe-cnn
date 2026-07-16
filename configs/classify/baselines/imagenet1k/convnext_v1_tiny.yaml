@@ -1,0 +1,40 @@
+# ImageNet-1K 全量 224×224；核心对比；torchvision DEFAULT 微调
+task: classify
+seed: 42
+epochs: 90
+aux_weight: 0.0
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/imagenet1k/convnext_v1_tiny.pt
+resume_checkpoint: auto
+
+data:
+  name: imagenet1k
+  root: ./data
+  imagenet1k_root: null      # 默认 <data.root>/imagenet1k/train|val
+  train_batch_size: 32
+  eval_batch_size: 32
+  num_workers: 8
+  pin_memory: true
+
+model:
+  type: convnext_v1_tv
+  tv_variant: tiny
+  tv_weights: DEFAULT
+  drop_path_rate: 0.1
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 5
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: convnext-v1-tiny-imagenet1k
+  group: classify-baselines-imagenet1k
+  tags: [classify, baseline, convnext_v1, imagenet1k]
+  log_expert_metrics: false
+  log_moe_gate_metrics: false
+  log_eval_per_step: false

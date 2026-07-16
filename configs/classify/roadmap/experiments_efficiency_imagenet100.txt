@@ -1,0 +1,8 @@
+# IN-100 效率分析目标（期望 FLOPs + latency）
+# 格式: config_path|checkpoint_path|experiment_id
+#
+configs/classify/roadmap/imagenet100/p0_dense_convnext.yaml|checkpoints/classify/roadmap/imagenet100/p0_dense_convnext.pt|p0_dense_convnext_s42
+configs/classify/roadmap/imagenet100/p0_v2_full_shared.yaml|checkpoints/classify/roadmap/imagenet100/p0_v2_full_shared.pt|p0_v2_full_shared_s42
+configs/classify/roadmap/imagenet100/p5_v9a_shallow_dense.yaml|checkpoints/classify/roadmap/imagenet100/p5_v9a_shallow_dense.pt|p5_v9a_shallow_dense_s42
+configs/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow.yaml|checkpoints/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow.pt|p5_v9b_main_delta_narrow_s42
+configs/classify/roadmap/imagenet100/p5_v9a_main_delta_spatial.yaml|checkpoints/classify/roadmap/imagenet100/p5_v9a_main_delta_spatial.pt|p5_v9a_main_delta_spatial_s42

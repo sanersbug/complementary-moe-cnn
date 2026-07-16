@@ -1,0 +1,42 @@
+# 审稿对照：~2M 同尺度 CondConv-PW（FFN expand 1×1 用 timm CondConv2d，2 experts；proj 常规 1×1）
+# 与 p0_dense_convnext 相同训练协议；用于回应 CondConv / 动态卷积 baseline
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.0
+sparsity_target: 0.3
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/reviewer/cifar100/dense_condconv_pw.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: dense_condconv
+  condconv_num_experts: 2
+  condconv_both_pw: false
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: reviewer-dense-condconv-pw-cifar100
+  group: classify-reviewer-cifar100
+  tags: [classify, reviewer, condconv_pw, cifar100]

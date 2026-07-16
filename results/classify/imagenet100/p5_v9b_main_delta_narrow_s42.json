@@ -1,0 +1,162 @@
+{
+  "experiment_id": "p5_v9b_main_delta_narrow_s42",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow.pt",
+  "dataset": "imagenet100",
+  "seed": 42,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_narrow",
+  "input_size": 224,
+  "params": 2281776,
+  "params_m": 2.2818,
+  "flops_m": 995.07,
+  "flops_note": null,
+  "stem_mode": "convnext",
+  "active_params_m": null,
+  "top1_acc_train": 89.4519,
+  "top1_acc_val": 88.305,
+  "has_moe_routing": true,
+  "has_channel_sparsity": false,
+  "channel_sparsity_mean": null,
+  "expert_utilization": {
+    "train": {
+      "stage_0": {
+        "light_pct": 76.45476454764548,
+        "heavy_pct": 23.545235452354525
+      },
+      "stage_1": {
+        "light_pct": 69.96669966699667,
+        "heavy_pct": 30.033300333003332
+      },
+      "stage_2": {
+        "light_pct": 56.860568605686055,
+        "heavy_pct": 43.139431394313945
+      }
+    },
+    "val": {
+      "stage_0": {
+        "light_pct": 83.565,
+        "heavy_pct": 16.435000000000002
+      },
+      "stage_1": {
+        "light_pct": 78.3725,
+        "heavy_pct": 21.627499999999998
+      },
+      "stage_2": {
+        "light_pct": 61.0625,
+        "heavy_pct": 38.9375
+      }
+    }
+  },
+  "gate_soft_stats": {
+    "train": {
+      "moe_gate/lb_aux_batch_mean": 0.25122154636102384,
+      "moe_gate/block_0_mean_p_light": 0.7767556317326966,
+      "moe_gate/block_0_mean_p_heavy": 0.22324436826730343,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.0792201306630386,
+      "moe_gate/block_1_mean_p_light": 0.7523247399394205,
+      "moe_gate/block_1_mean_p_heavy": 0.2476752600605795,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.06645575694868523,
+      "moe_gate/block_2_mean_p_light": 0.7032859162192122,
+      "moe_gate/block_2_mean_p_heavy": 0.2967140837807878,
+      "moe_gate/block_2_mean_gate_entropy": 0.0,
+      "moe_gate/block_2_lb_term_batch_mean": 0.044743742940378965,
+      "moe_gate/block_3_mean_p_light": 0.69599083128909,
+      "moe_gate/block_3_mean_p_heavy": 0.30400916871091,
+      "moe_gate/block_3_mean_gate_entropy": 0.0,
+      "moe_gate/block_3_lb_term_batch_mean": 0.041787398710932705,
+      "moe_gate/block_4_mean_p_light": 0.5982601696378668,
+      "moe_gate/block_4_mean_p_heavy": 0.40173983036213323,
+      "moe_gate/block_4_mean_gate_entropy": 0.0,
+      "moe_gate/block_4_lb_term_batch_mean": 0.013615117992869723,
+      "moe_gate/block_5_mean_p_light": 0.5389697877398226,
+      "moe_gate/block_5_mean_p_heavy": 0.4610302122601774,
+      "moe_gate/block_5_mean_gate_entropy": 0.0,
+      "moe_gate/block_5_lb_term_batch_mean": 0.005399399112268891,
+      "moe_gate/pooled_mean_p_light": 0.6775978460930182,
+      "moe_gate/pooled_mean_p_heavy": 0.3224021539069818,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.04187025772802902,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 35.51956921860364
+    },
+    "val": {
+      "moe_gate/lb_aux_batch_mean": 0.760734387480032,
+      "moe_gate/block_0_mean_p_light": 0.782198482428115,
+      "moe_gate/block_0_mean_p_heavy": 0.21780151757188504,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.10377692566892971,
+      "moe_gate/block_1_mean_p_light": 0.8890774760383386,
+      "moe_gate/block_1_mean_p_heavy": 0.11092252396166136,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.16164449380990414,
+      "moe_gate/block_2_mean_p_light": 0.7678214856230032,
+      "moe_gate/block_2_mean_p_heavy": 0.23217851437699677,
+      "moe_gate/block_2_mean_gate_entropy": 0.0,
+      "moe_gate/block_2_lb_term_batch_mean": 0.10640709240215655,
+      "moe_gate/block_3_mean_p_light": 0.7998202875399361,
+      "moe_gate/block_3_mean_p_heavy": 0.20017971246006394,
+      "moe_gate/block_3_mean_gate_entropy": 0.0,
+      "moe_gate/block_3_lb_term_batch_mean": 0.1399541982827476,
+      "moe_gate/block_4_mean_p_light": 0.6831070287539937,
+      "moe_gate/block_4_mean_p_heavy": 0.31689297124600635,
+      "moe_gate/block_4_mean_gate_entropy": 0.0,
+      "moe_gate/block_4_lb_term_batch_mean": 0.0993956544528754,
+      "moe_gate/block_5_mean_p_light": 0.5385383386581469,
+      "moe_gate/block_5_mean_p_heavy": 0.46146166134185307,
+      "moe_gate/block_5_mean_gate_entropy": 0.0,
+      "moe_gate/block_5_lb_term_batch_mean": 0.14955602286341854,
+      "moe_gate/pooled_mean_p_light": 0.7434271831735889,
+      "moe_gate/pooled_mean_p_heavy": 0.2565728168264111,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.1267890645800053,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 48.68543663471778
+    }
+  },
+  "saved_at": "2026-06-08T17:49:00.002750+00:00",
+  "flops_m_thop": 995.07,
+  "expected_flops_m": 765.92,
+  "expected_flops_saved_m": 229.16,
+  "delta_active_pct_pooled": 25.67,
+  "delta_blocks": [
+    {
+      "block": "v9_block_0",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    },
+    {
+      "block": "v9_block_1",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    },
+    {
+      "block": "v9_block_2",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    },
+    {
+      "block": "v9_block_3",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    },
+    {
+      "block": "v9_block_4",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    },
+    {
+      "block": "v9_block_5",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 25.67,
+      "skipped_flops_m": 38.193
+    }
+  ],
+  "expected_flops_method": "thop_minus_inactive_delta"
+}

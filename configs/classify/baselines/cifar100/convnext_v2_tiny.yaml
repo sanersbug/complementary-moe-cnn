@@ -1,0 +1,38 @@
+# CIFAR-100 32×32；从头训 (tv_weights: null)
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.0
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/cifar100/convnext_v2_tiny.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_v2_tv
+  tv_variant: tiny
+  tv_weights: null
+  drop_path_rate: 0.1
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: convnext-v2-tiny-cifar100
+  group: classify-baselines-cifar100
+  tags: [classify, baseline, convnext_v2, cifar100]
+  log_expert_metrics: false
+  log_moe_gate_metrics: false
+  log_eval_per_step: false

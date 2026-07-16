@@ -1,0 +1,13 @@
+{
+  "experiment_id": "p5_v9b_shallow_dense_s42",
+  "status": "trained",
+  "config": "configs/classify/roadmap/cifar100/p5_v9b_shallow_dense.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/cifar100/p5_v9b_shallow_dense.pt",
+  "best_top1_acc_val": 78.86,
+  "params_m": 2.1139,
+  "seed": 42,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_narrow",
+  "dataset": "cifar100",
+  "saved_at": "2026-06-07T08:34:12.681815+00:00"
+}

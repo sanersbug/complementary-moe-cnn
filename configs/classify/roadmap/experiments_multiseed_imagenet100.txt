@@ -1,0 +1,14 @@
+# ImageNet-100 标准训练协议（与服务器 `_new.log` 一致，2026-06 重跑）：
+# 300 epoch · global batch 384 · lr 0.001 · warmup 20 · wd 0.05 · label_smoothing 0.1
+# 训练：逐条 python train.py --config configs/classify/roadmap/imagenet100/<yaml>
+# 评测：python scripts/eval_classify_checkpoint.py --config ... --experiment-id <stem>_s43
+#
+# Dense s42：p0_dense_convnext.yaml（eval id: p0_dense_convnext_s42）
+# V9 s42：p5_v9a_shallow_dense.yaml、p5_v9b_main_delta_narrow.yaml
+p0_dense_convnext_s43.yaml
+p0_dense_convnext_s44.yaml
+p0_dense_convnext_s45.yaml
+p5_v9a_shallow_dense_s43.yaml
+p5_v9a_shallow_dense_s44.yaml
+p5_v9b_main_delta_narrow_s43.yaml
+p5_v9b_main_delta_narrow_s44.yaml

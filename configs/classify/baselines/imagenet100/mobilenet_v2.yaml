@@ -1,0 +1,39 @@
+# 224×224；torchvision 基线用 ImageNet 预训练微调
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.0
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/imagenet100/mobilenet_v2.pt
+
+data:
+  name: imagenet100
+  root: ./data
+  imagenet100_root: null     # 默认 <data.root>/imagenet100/train|val
+  train_batch_size: 384
+  eval_batch_size: 384
+  num_workers: 2
+  pin_memory: true
+
+model:
+  type: mobilenet_v2_tv
+  tv_variant: "1.0"
+  tv_weights: DEFAULT
+  drop_path_rate: 0.0
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: mobilenet-v2-imagenet100
+  group: classify-baselines-imagenet100
+  tags: [classify, baseline, mobilenet_v2, imagenet100]
+  log_expert_metrics: false
+  log_moe_gate_metrics: false
+  log_eval_per_step: false

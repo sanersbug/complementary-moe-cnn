@@ -1,0 +1,162 @@
+{
+  "experiment_id": "p5_v9b_main_delta_narrow_s44",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow_s44.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow_s44.pt",
+  "dataset": "imagenet100",
+  "seed": 44,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_narrow",
+  "input_size": 224,
+  "params": 2281776,
+  "params_m": 2.2818,
+  "flops_m": 995.07,
+  "flops_note": null,
+  "stem_mode": "convnext",
+  "active_params_m": null,
+  "top1_acc_train": 89.0539,
+  "top1_acc_val": 88.02,
+  "has_moe_routing": true,
+  "has_channel_sparsity": false,
+  "channel_sparsity_mean": null,
+  "expert_utilization": {
+    "train": {
+      "stage_0": {
+        "light_pct": 74.04924049240492,
+        "heavy_pct": 25.950759507595073
+      },
+      "stage_1": {
+        "light_pct": 69.29619296192962,
+        "heavy_pct": 30.703807038070384
+      },
+      "stage_2": {
+        "light_pct": 56.93506935069351,
+        "heavy_pct": 43.06493064930649
+      }
+    },
+    "val": {
+      "stage_0": {
+        "light_pct": 65.58,
+        "heavy_pct": 34.42
+      },
+      "stage_1": {
+        "light_pct": 77.82499999999999,
+        "heavy_pct": 22.175
+      },
+      "stage_2": {
+        "light_pct": 63.087500000000006,
+        "heavy_pct": 36.912499999999994
+      }
+    }
+  },
+  "gate_soft_stats": {
+    "train": {
+      "moe_gate/lb_aux_batch_mean": 0.22002503341653754,
+      "moe_gate/block_0_mean_p_light": 0.741496914522204,
+      "moe_gate/block_0_mean_p_heavy": 0.258503085477796,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.06130070862808978,
+      "moe_gate/block_1_mean_p_light": 0.7394994891612712,
+      "moe_gate/block_1_mean_p_heavy": 0.2605005108387288,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.06021364817845082,
+      "moe_gate/block_2_mean_p_light": 0.6951598069336806,
+      "moe_gate/block_2_mean_p_heavy": 0.3048401930663194,
+      "moe_gate/block_2_mean_gate_entropy": 0.0,
+      "moe_gate/block_2_lb_term_batch_mean": 0.041425995601392374,
+      "moe_gate/block_3_mean_p_light": 0.6907112304781464,
+      "moe_gate/block_3_mean_p_heavy": 0.3092887695218536,
+      "moe_gate/block_3_mean_gate_entropy": 0.0,
+      "moe_gate/block_3_lb_term_batch_mean": 0.039646096419130694,
+      "moe_gate/block_4_mean_p_light": 0.5793849193965939,
+      "moe_gate/block_4_mean_p_heavy": 0.42061508060340613,
+      "moe_gate/block_4_mean_gate_entropy": 0.0,
+      "moe_gate/block_4_lb_term_batch_mean": 0.010226269087136586,
+      "moe_gate/block_5_mean_p_light": 0.5592919942742346,
+      "moe_gate/block_5_mean_p_heavy": 0.4407080057257654,
+      "moe_gate/block_5_mean_gate_entropy": 0.0,
+      "moe_gate/block_5_lb_term_batch_mean": 0.007212315497160796,
+      "moe_gate/pooled_mean_p_light": 0.6675907257943551,
+      "moe_gate/pooled_mean_p_heavy": 0.3324092742056449,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.03667083890189351,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 33.518145158871015
+    },
+    "val": {
+      "moe_gate/lb_aux_batch_mean": 0.585229258186901,
+      "moe_gate/block_0_mean_p_light": 0.5722843450479234,
+      "moe_gate/block_0_mean_p_heavy": 0.42771565495207664,
+      "moe_gate/block_0_mean_gate_entropy": 0.0,
+      "moe_gate/block_0_lb_term_batch_mean": 0.05010420826677316,
+      "moe_gate/block_1_mean_p_light": 0.7396166134185304,
+      "moe_gate/block_1_mean_p_heavy": 0.26038338658146964,
+      "moe_gate/block_1_mean_gate_entropy": 0.0,
+      "moe_gate/block_1_lb_term_batch_mean": 0.08263185153753994,
+      "moe_gate/block_2_mean_p_light": 0.7845447284345048,
+      "moe_gate/block_2_mean_p_heavy": 0.21545527156549515,
+      "moe_gate/block_2_mean_gate_entropy": 0.0,
+      "moe_gate/block_2_lb_term_batch_mean": 0.11510801467651757,
+      "moe_gate/block_3_mean_p_light": 0.7724141373801917,
+      "moe_gate/block_3_mean_p_heavy": 0.2275858626198083,
+      "moe_gate/block_3_mean_gate_entropy": 0.0,
+      "moe_gate/block_3_lb_term_batch_mean": 0.10294856354832269,
+      "moe_gate/block_4_mean_p_light": 0.6361321884984026,
+      "moe_gate/block_4_mean_p_heavy": 0.3638678115015974,
+      "moe_gate/block_4_mean_gate_entropy": 0.0,
+      "moe_gate/block_4_lb_term_batch_mean": 0.09028289112420128,
+      "moe_gate/block_5_mean_p_light": 0.6260982428115016,
+      "moe_gate/block_5_mean_p_heavy": 0.3739017571884984,
+      "moe_gate/block_5_mean_gate_entropy": 0.0,
+      "moe_gate/block_5_lb_term_batch_mean": 0.1441537290335463,
+      "moe_gate/pooled_mean_p_light": 0.688515042598509,
+      "moe_gate/pooled_mean_p_heavy": 0.31148495740149096,
+      "moe_gate/pooled_mean_gate_entropy": 0.0,
+      "moe_gate/pooled_lb_term_batch_mean": 0.09753820969781683,
+      "moe_gate/pooled_gate_balance_l1_vs_uniform_pct": 37.70300851970181
+    }
+  },
+  "saved_at": "2026-06-19T18:36:47.109432+00:00",
+  "flops_m_thop": 995.07,
+  "expected_flops_m": 782.88,
+  "expected_flops_saved_m": 212.19,
+  "delta_active_pct_pooled": 31.17,
+  "delta_blocks": [
+    {
+      "block": "v9_block_0",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    },
+    {
+      "block": "v9_block_1",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    },
+    {
+      "block": "v9_block_2",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    },
+    {
+      "block": "v9_block_3",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    },
+    {
+      "block": "v9_block_4",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    },
+    {
+      "block": "v9_block_5",
+      "delta_flops_m": 51.38,
+      "delta_active_pct": 31.17,
+      "skipped_flops_m": 35.365
+    }
+  ],
+  "expected_flops_method": "thop_minus_inactive_delta"
+}

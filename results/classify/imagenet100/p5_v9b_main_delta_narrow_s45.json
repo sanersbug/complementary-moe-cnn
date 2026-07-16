@@ -1,0 +1,18 @@
+{
+  "experiment_id": "p5_v9b_main_delta_narrow_s45",
+  "table_group": "table1_baseline",
+  "config": "configs/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow_s45.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p5_v9b_main_delta_narrow_s45.pt",
+  "dataset": "imagenet100",
+  "seed": 45,
+  "model_type": "convnext_moe",
+  "moe_block_version": "hetero_main_delta_narrow",
+  "input_size": 224,
+  "params": 2281776,
+  "params_m": 2.2818,
+  "flops_m": 995.07,
+  "flops_note": null,
+  "stem_mode": "convnext",
+  "top1_acc_val": 88.185,
+  "saved_at": "2026-06-22T00:28:06.836430+00:00"
+}

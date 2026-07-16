@@ -1,0 +1,13 @@
+{
+  "experiment_id": "p0_dense_convnext_s44",
+  "status": "trained",
+  "config": "configs/classify/roadmap/imagenet100/p0_dense_convnext_s44.yaml",
+  "checkpoint": "checkpoints/classify/roadmap/imagenet100/p0_dense_convnext_s44_new.pt",
+  "best_top1_acc_val": 88.73,
+  "params_m": 1.5874,
+  "seed": 44,
+  "model_type": "convnext_dense",
+  "moe_block_version": "dense",
+  "dataset": "imagenet100",
+  "saved_at": "2026-07-01T05:47:37.060835+00:00"
+}

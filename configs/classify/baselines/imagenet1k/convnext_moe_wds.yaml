@@ -1,0 +1,46 @@
+# ImageNet-1K · WebDataset 加载（需先 convert_imagenet1k_to_webdataset.py）
+task: classify
+seed: 42
+epochs: 90
+aux_weight: 0.1
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/imagenet1k/convnext_moe_wds.pt
+resume_checkpoint: auto
+
+data:
+  name: imagenet1k
+  root: ./data
+  imagenet1k_root: null
+  imagenet1k_loader: webdataset
+  imagenet1k_wds_root: null
+  train_batch_size: 64
+  eval_batch_size: 64
+  num_workers: 8
+  pin_memory: true
+  wds_shuffle_buffer: 5000
+  wds_shard_shuffle: 10000
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: full
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 5
+  grad_clip: 1.0
+  auto_scale_lr: true
+  lr_reference_global_batch: 256
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: convnext-moe-wds-imagenet1k
+  group: classify-baselines-imagenet1k
+  tags: [classify, baseline, convnext_moe, imagenet1k, webdataset]

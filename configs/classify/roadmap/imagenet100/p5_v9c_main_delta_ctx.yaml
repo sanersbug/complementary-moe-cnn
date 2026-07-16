@@ -1,0 +1,43 @@
+# P5 V9c IN-100：全 stage，空间增量 + 上下文路由
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.1
+sparsity_target: 0.3
+moe_balance_mode: target_ratio
+moe_heavy_target_ratio: 0.3
+moe_soft_epochs: 10
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/roadmap/imagenet100/p5_v9c_main_delta_ctx.pt
+
+data:
+  name: imagenet100
+  root: ./data
+  imagenet100_root: null
+  train_batch_size: 384
+  eval_batch_size: 384
+  num_workers: 2
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: hetero_main_delta_ctx
+
+optim:
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: roadmap-p5-v9c-ctx-imagenet100
+  group: classify-roadmap-imagenet100
+  tags: [classify, roadmap, p5, v9c, imagenet100]

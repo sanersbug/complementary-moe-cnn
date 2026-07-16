@@ -1,0 +1,41 @@
+# P0 对照：全 stage V3（full / 论文 Ours 行），与表 1b 对齐
+task: classify
+seed: 42
+epochs: 300
+aux_weight: 0.1
+sparsity_target: 0.3
+label_smoothing: 0.1
+log_interval_epochs: 10
+checkpoint_path: checkpoints/classify/roadmap/cifar100/p0_v3_full_moe.pt
+
+data:
+  name: cifar100
+  root: ./data
+  train_batch_size: 128
+  eval_batch_size: 100
+  num_workers: 0
+  pin_memory: true
+
+model:
+  type: convnext_moe
+  in_channels: 3
+  dims: [64, 128, 256]
+  depths: [2, 2, 2]
+  drop_path_rate: 0.1
+  stem_mode: auto
+  moe_block_version: full
+
+optim:
+  lr: 0.005
+  weight_decay: 0.05
+  warmup_epochs: 20
+  grad_clip: 1.0
+
+swanlab:
+  enabled: false
+  project: moe-proj
+  experiment_name: roadmap-p0-v3-full-cifar100
+  group: classify-roadmap-cifar100
+  tags: [classify, roadmap, p0, v3, cifar100]
+  log_expert_metrics: true
+  log_moe_gate_metrics: true

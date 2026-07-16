@@ -1,0 +1,92 @@
+# P6 V10a + 浅密深稀
+
+task: classify
+
+seed: 42
+
+epochs: 300
+
+aux_weight: 0.1
+
+sparsity_target: 0.3
+
+moe_balance_mode: target_ratio
+
+moe_heavy_target_ratio: 0.3
+
+moe_soft_epochs: 10
+
+label_smoothing: 0.1
+
+log_interval_epochs: 10
+
+checkpoint_path: checkpoints/classify/roadmap/imagenet100/p6_v10a_shallow_dense.pt
+
+
+
+data:
+
+  name: imagenet100
+
+  root: ./data
+
+  imagenet100_root: null
+
+  train_batch_size: 384
+
+  eval_batch_size: 384
+
+  num_workers: 2
+
+  pin_memory: true
+
+
+
+model:
+
+  type: convnext_moe
+
+  in_channels: 3
+
+  dims: [64, 128, 256]
+
+  depths: [2, 2, 2]
+
+  drop_path_rate: 0.1
+
+  stem_mode: auto
+
+  moe_block_version: hetero_main_delta_refine
+
+  stage_moe_block_versions: [dense, dense, hetero_main_delta_refine]
+
+
+
+optim:
+
+  lr: 0.001
+
+  weight_decay: 0.05
+
+  warmup_epochs: 20
+
+  grad_clip: 1.0
+
+
+
+swanlab:
+
+  enabled: false
+
+  project: moe-proj
+
+  experiment_name: roadmap-p6-v10a-shallow-dense-imagenet100
+
+  group: classify-roadmap-imagenet100
+
+  tags: [classify, roadmap, p6, v10a, p1, imagenet100]
+
+  log_expert_metrics: true
+
+  log_moe_gate_metrics: true
+

@@ -1,0 +1,24 @@
+# Conda 环境（与 requirements.txt 中 torch>=2.2 / torchvision>=0.17 对齐，支持 ConvNeXt V2）
+#
+# 有网：
+#   conda env create -f environment.yml
+#   conda activate moeproj
+#
+# 离线：在有网机 create 后 conda pack -n moeproj -o moeproj.tar.gz，离线机解压激活
+
+name: moeproj
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  # ConvNeXt V2 需要 torchvision >= 0.17；按服务器 CUDA 改 pytorch-cuda
+  - pytorch>=2.2
+  - torchvision>=0.17
+  - torchaudio>=2.2
+  - pytorch-cuda=12.1
+  - pip:
+      - -r requirements.txt

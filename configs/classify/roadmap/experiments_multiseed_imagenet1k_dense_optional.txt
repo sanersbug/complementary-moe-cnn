@@ -1,0 +1,6 @@
+# IN-1K Dense multi-seed（可选；主表 gap 缩小到 ~1–3 pt 时再跑 paired 基线）
+# 正式 eval 需手动或扩展 run_in1k_eval.ps1；见 docs/in1k_eval.md
+#
+# 前提：p0_dense_convnext.yaml s42 已用 4 卡同协议重训完成
+p0_dense_convnext_s43.yaml
+p0_dense_convnext_s44.yaml

@@ -1,0 +1,83 @@
+# =============================================================================
+# MoeProj_v2 — Python 依赖（分类 + 检测 + 论文实验脚本）
+# =============================================================================
+#
+# 【版本要点 — ConvNeXt V2】
+#   代码依赖 torchvision.models.convnextv2（见 convnext_v2_*.yaml）。
+#   需要 **torch >= 2.2** 且 **torchvision >= 0.17**（官方配套发行版）。
+#   验证：python -c "import torchvision.models.convnextv2; print('ConvNeXt V2 OK')"
+#
+# 【安装方式 A — 推荐离线 GPU：Conda 装 PyTorch + pip 装其余】
+#   conda create -n moeproj python=3.10 -y && conda activate moeproj
+#   # CUDA 版本按机器改 11.8 / 12.1 / 12.4（须与驱动兼容）
+#   conda install pytorch>=2.2 torchvision>=0.17 torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia -y
+#   pip install -r requirements.txt
+#   # 若 conda 已装满足版本的 torch/torchvision，pip 会跳过或对齐，不会降级
+#
+# 【安装方式 B — 纯 pip（有网；CUDA wheel 须与显卡驱动匹配）】
+#   pip install -r requirements.txt
+#   # 国内镜像示例（CUDA 12.1）：
+#   # pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   # pip install -r requirements.txt
+#
+# 【离线打包】
+#   有网机：conda/pip 装好后 pip download -r requirements.txt -d ./offline_wheels
+#   离线机：pip install --no-index --find-links=./offline_wheels -r requirements.txt
+#
+# 【验证】
+#   python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+#   python -c "import torchvision; print('torchvision', torchvision.__version__)"
+#   python -c "import torchvision.models.convnextv2; print('ConvNeXt V2 OK')"
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. PyTorch 栈（训练必须；ConvNeXt V2 下限见文件头）
+# -----------------------------------------------------------------------------
+# torch 与 torchvision 须为 PyTorch 官方配套版本，见 https://pytorch.org/get-started/locally/
+torch>=2.2.0,<2.6.0
+torchvision>=0.17.0,<0.21.0
+torchaudio>=2.2.0,<2.6.0
+
+# -----------------------------------------------------------------------------
+# 2. 核心数值与配置
+# -----------------------------------------------------------------------------
+numpy>=1.23,<3
+PyYAML>=6.0
+tqdm>=4.65
+Pillow>=9.5
+scipy>=1.10
+
+# -----------------------------------------------------------------------------
+# 3. ImageNet-1K WebDataset 高速加载（可选；data.imagenet1k_loader: webdataset）
+# -----------------------------------------------------------------------------
+webdataset>=0.2.86
+
+# -----------------------------------------------------------------------------
+# 4. 分类论文实验（Params / FLOPs / 汇总脚本）
+# -----------------------------------------------------------------------------
+thop>=0.1.1
+# 可选替代：fvcore>=0.1.5
+
+# -----------------------------------------------------------------------------
+# 4. 实验记录（可选；yaml 里 swanlab.enabled: false 可不装）
+# -----------------------------------------------------------------------------
+swanlab>=0.3.0
+
+# -----------------------------------------------------------------------------
+# 5. 目标检测（configs/detect/、COCOeval、Ultralytics YOLO 基线）
+#    只跑 classify 时可注释本段
+# -----------------------------------------------------------------------------
+pycocotools>=2.0.6
+ultralytics>=8.3.0
+
+# -----------------------------------------------------------------------------
+# 6. 常用间接依赖（便于 pip download 一次抓全）
+# -----------------------------------------------------------------------------
+opencv-python-headless>=4.8
+matplotlib>=3.7
+pandas>=2.0
+requests>=2.28
+psutil>=5.9
+packaging>=23.0
